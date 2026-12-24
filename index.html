@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>N & M Academy 🎓</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#FFD700">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="N & M">
+<link rel="apple-touch-icon" href="https://cdn-icons-png.flaticon.com/512/2721/2721297.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
+body{background:#0a0a0a;color:#fff}
+.hide{display:none!important}
+.center{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:15px}
+.box{background:#151515;border:2px solid #FFD700;border-radius:25px;padding:25px;width:100%;max-width:380px;text-align:center}
+.box h1{color:#FFD700}
+input{width:100%;padding:13px;margin:8px 0;border-radius:12px;border:1px solid #333;background:#000;color:#fff;font-size:16px;outline:none}
+input:focus{border-color:#FFD700}
+.btn{width:100%;background:#FFD700;color:#000;border:none;padding:12px;border-radius:12px;font-weight:bold;cursor:pointer;margin-top:8px}
+.btn2{background:transparent;color:#FFD700;border:1px solid #FFD700}
+.btnS{background:#FFD700;color:#000;border:none;padding:9px 14px;border-radius:20px;font-weight:bold;cursor:pointer;margin:3px}
+.avatar{width:80px;height:80px;border-radius:50%;background:#FFD700;color:#000;display:flex;align-items:center;justify-content:center;font-size:35px;font-weight:bold;margin:10px auto}
+.badge{background:#222;border:1px solid #FFD700;padding:8px;border-radius:10px;margin:5px 0;font-size:14px}
+header{background:#111;padding:12px 8px;text-align:center;border-bottom:3px solid #FFD700;position:sticky;top:0;z-index:10}
+header h1{color:#FFD700;font-size:22px}
+header p{font-size:14px;line-height:2}
+.tabs{display:flex;justify-content:center;gap:5px;padding:10px;background:#1e1e1e}
+.tab{background:#2d2d2d;color:#fff;border:none;padding:11px 14px;border-radius:10px;cursor:pointer;font-weight:bold}
+.tab.active{background:#FFD700;color:#000}
+.chapter{background:#151515;border:1px solid #333;border-radius:15px;margin:12px;padding:15px;cursor:pointer}
+.chapter.done{border-color:#00ff88}
+.chapter h3{color:#FFD700}
+.lesson{display:none;background:#111;margin:10px;padding:12px;border-radius:12px;border:1px solid #FFD700}
+.task{background:#1a2a1a;border:1px solid #00ff88;border-radius:12px;padding:12px;margin:10px 0;text-align:right;line-height:1.8}
+.task b{color:#00ff88}
+.example{background:#222;border:1px dashed #FFD700;border-radius:10px;padding:10px;margin:8px 0;direction:ltr;text-align:left;font-family:Consolas;font-size:14px;color:#FFD700}
+.vscode{background:#1e1e1e;border:1px solid #FFD700;border-radius:12px;overflow:hidden;margin-top:10px}
+.vs-top{background:#252526;padding:7px 10px;display:flex;gap:6px;align-items:center}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.editor-wrap{position:relative;display:flex;direction:ltr;min-height:160px}
+.lines{background:#1e1e1e;color:#858585;padding:10px 6px;line-height:22px;font-size:14px;text-align:right;min-width:25px}
+.code-area{position:relative;flex:1}
+.code-area pre{position:absolute;top:0;left:0;right:0;bottom:0;padding:10px;line-height:22px;font-size:14px;font-family:Consolas,monospace;white-space:pre-wrap;color:#d4d4d4;pointer-events:none;margin:0}
+.code-area textarea{position:relative;width:100%;height:160px;background:transparent;color:transparent;caret-color:#fff;border:none;outline:none;padding:10px;line-height:22px;font-size:14px;font-family:Consolas,monospace;resize:none;z-index:2}
+.code-area textarea::placeholder{color:#777}
+.kw{color:#569cd6;font-weight:bold}.str{color:#ce9178}.num{color:#b5cea8}.com{color:#6a9955}
+.output{background:#000;color:#00ff88;padding:10px;border-radius:10px;margin-top:8px;min-height:35px;direction:ltr;font-family:Consolas}
+.progress{height:12px;background:#222;border-radius:20px;margin:10px 15px;overflow:hidden}
+.progress div{height:100%;background:#FFD700;width:0%}
+.install{background:#00ff88;color:#000;border:none;padding:10px 18px;border-radius:20px;font-weight:bold;cursor:pointer;margin:10px auto;display:block}
+</style>
+</head>
+<body>
+
+<div class="center" id="loginPage">
+<div class="box" id="loginBox">
+<div style="font-size:50px">🖤💛</div>
+<h1>N & M Academy</h1><p style="color:#aaa">من Python لحد C - 126 فصل</p><br>
+<button class="install hide" id="installBtn" onclick="installApp()">📱 نزّل التطبيق على موبايلك</button>
+<input id="name" placeholder="اسمك يا بطل .. محمد">
+<input id="pass" type="password" placeholder="كلمة السر">
+<button class="btn" onclick="login()">دخول 🚀</button>
+<button class="btn btn2" onclick="signup()">اعمل حساب جديد ✨</button>
+<p id="msg" style="color:#ff5f56;margin-top:8px"></p>
+</div>
+<div class="box hide" id="profileBox">
+<div class="avatar" id="avatar">M</div>
+<h1 id="welcome">اهلا يا محمد!</h1>
+<div class="badge">⭐ النجوم: <span id="pStars">0</span></div>
+<div class="badge">📚 خلصت: <span id="pDone">0</span> / 126 فصل</div>
+<div class="badge">🏆 مستواك: <span id="pLevel">مبتدئ</span></div>
+<button class="btn" onclick="enterApp()">ادخل التطبيق 🎓</button>
+<button class="btn btn2" onclick="logout()">خروج</button>
+</div>
+</div>
+
+<div id="appPage" class="hide">
+<header>
+<h1>🖤💛 N & M Academy - <span id="userNameTop"></span></h1>
+<p>⭐ نجوم: <span id="stars">0</span> | 📚 خلصت: <span id="doneCount">0</span>/126 | <button class="btnS" onclick="backProfile()">بروفايلي</button> <button class="btnS" onclick="logout()">خروج</button></p>
+<div class="progress"><div id="bar"></div></div>
+</header>
+<div class="tabs">
+<button class="tab active" onclick="showLang('python',this)">🐍 Python - 42</button>
+<button class="tab" onclick="showLang('js',this)">✨ JS - 42</button>
+<button class="tab" onclick="showLang('c',this)">💻 C - 42</button>
+</div>
+<div id="chapters"></div>
+</div>
+
+<script>
+let deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;document.getElementById('installBtn').classList.remove('hide');});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();deferredPrompt.userChoice.then(()=>{deferredPrompt=null;document.getElementById('installBtn').classList.add('hide');});}else{alert('من Chrome دوس 3 نقط فوق > إضافة إلى الشاشة الرئيسية');}}
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+let current='python', stars=0, doneCount=0, currentUser='';
+let keywords={python:['print','if','else','for','while','def','import','return','True','False'],js:['alert','console','log','let','const','function','if','else','for','return'],c:['printf','scanf','int','float','char','if','else','for','return','include','main']};
+let suggestions={python:['print()','print("اهلا")','if','else','for','input()','len()'],js:['alert()','console.log()','let','const','function','if'],c:['printf()','scanf()','int','float','for','if','return 0;']};
+let chaptersData={
+python:["1: يعني إيه برمجة؟","2: تثبيت بايثون","3: أول كود print","4: المتغيرات","5: الأرقام","6: النصوص","7: True و False","8: input","9: العمليات","10: الباقي %","11: المقارنة","12: and و or","13: if","14: else","15: elif","16: list","17: append و pop","18: dict","19: for","20: range","21: while","22: break","23: def","24: return","25: import","26: التعليقات","27: try","28: الملفات","29: OOP","30: الوراثة","31: لعبة تخمين","32: آلة حاسبة","33: حجر ورقة مقص","34: درجات","35: الساعة","36: كلمة السر","37: قايمة مهام","38: عملات","39: X O","40: Flask","41: مشروع تخرج","42: امتحان الوحوش 👑"],
+js:["1: يعني إيه JS؟","2: alert","3: console.log","4: let","5: const","6: الأنواع","7: العمليات","8: ===","9: if","10: else","11: switch","12: []","13: push","14: {}","15: for","16: while","17: function","18: => ","19: DOM","20: getElementById","21: innerHTML","22: style","23: onclick","24: addEventListener","25: prompt","26: Math.random","27: Date","28: localStorage","29: JSON","30: setTimeout","31: لعبة سرعة","32: آلة حاسبة","33: لون الموقع","34: عداد","35: ذاكرة","36: مهام","37: ساعة","38: X O","39: متجر","40: طقس","41: مشروع","42: امتحان 👑"],
+c:["1: يعني إيه C؟","2: تثبيت","3: printf","4: main","5: #include","6: int","7: float","8: char","9: scanf","10: العمليات","11: المقارنة","12: && و ||","13: if","14: else","15: switch","16: []","17: for","18: while","19: do while","20: break","21: دوال","22: return","23: void","24: مؤشرات","25: struct","26: ملفات","27: تعليقات","28: ++","29: +=","30: آلة حاسبة","31: تخمين","32: جدول ضرب","33: درجات","34: أكبر رقم","35: زوجي","36: طلاب","37: ساعة","38: حرارة","39: X O","40: بنك","41: مشروع","42: امتحان 👑"]
+};
+let pyTasks=[
+{t:"البرمجة يعني بتقول للكمبيوتر يعمل ايه. جرب تكتب اول كلمة.",e:'print("اهلا يا محمد")',h:'اكتب print و جواها اسمك'},
+{t:"ثبت بايثون خلاص؟ جرب تطبع انك جاهز.",e:'print("انا جاهز")',h:'اكتب print("انا جاهز")'},
+{t:"اكتب print و جواها اسمك.",e:'print("محمد")',h:'انسخ المثال و غير الاسم لاسمك'},
+{t:"اعمل متغير اسمه name و حط فيه اسمك و اطبعه.",e:'name = "محمد"\nprint(name)',h:'اول سطر: name = "محمد" - تاني سطر: print(name)'},
+{t:"اعمل متغير x = 5 و اطبع x + 10 . المفروض يطلع 15.",e:'x = 5\nprint(x + 10)',h:'اكتب x = 5 و تحتها print(x + 10)'},
+{t:"اعمل متغير name و اطبع اهلا + اسمك.",e:'name = "محمد"\nprint("اهلا " + name)',h:'اكتب name = "محمد" و بعدها print'},
+{t:"اطبع True . دي معناها صح.",e:'print(True)',h:'اكتب print(True)'},
+{t:"اطلب من المستخدم يكتب اسمه بـ input و اطبعه.",e:'name = input("اسمك؟")\nprint(name)',h:'اكتب name = input("اسمك؟")'},
+{t:"اطبع 5 + 5 . المفروض يطلع 10.",e:'print(5 + 5)',h:'اكتب print(5 + 5)'},
+{t:"اطبع باقي قسمة 10 على 3 . المفروض يطلع 1.",e:'print(10 % 3)',h:'اكتب print(10 % 3)'},
+{t:"اطبع هل 5 اكبر من 3؟ المفروض True.",e:'print(5 > 3)',h:'اكتب print(5 > 3)'},
+{t:"اطبع True and False . المفروض False.",e:'print(True and False)',h:'اكتب print(True and False)'},
+{t:"اعمل x = 10 . لو x اكبر من 5 اطبع كبير.",e:'x = 10\nif x > 5:\n    print("كبير")',h:'اكتب if x > 5: و تحتها 4 مسافات و print'},
+{t:"اعمل x = 3 . لو اكبر من 5 اطبع كبير و الا اطبع صغير.",e:'x = 3\nif x > 5:\n    print("كبير")\nelse:\n    print("صغير")',h:'اكتب if و else'},
+{t:"اعمل x = 7 . لو اكبر من 10 كبير، و لو اكبر من 5 وسط، و الا صغير.",e:'x = 7\nif x > 10:\n    print("كبير")\nelif x > 5:\n    print("وسط")\nelse:\n    print("صغير")',h:'اكتب if و elif و else'},
+{t:"اعمل ليست فيها اسمين صحابك و اطبعها.",e:'friends = ["محمد","نور"]\nprint(friends)',h:'اكتب friends = ["محمد","نور"]'},
+{t:"اعمل ليست فاضية و ضيف اسمك بـ append و اطبعها.",e:'friends = []\nfriends.append("محمد")\nprint(friends)',h:'اكتب friends.append("محمد")'},
+{t:"اعمل قاموس فيه اسمك و سنك و اطبعه.",e:'me = {"name":"محمد","age":13}\nprint(me)',h:'اكتب me = {"name":"محمد"}'},
+{t:"اعمل for يطبع من 0 لحد 4.",e:'for i in range(5):\n    print(i)',h:'اكتب for i in range(5):'},
+{t:"اعمل for يطبع اسمك 3 مرات.",e:'for i in range(3):\n    print("محمد")',h:'اكتب for i in range(3): و print اسمك'},
+{t:"اعمل while يطبع 0 و 1 و 2.",e:'x = 0\nwhile x < 3:\n    print(x)\n    x = x + 1',h:'اكتب x = 0 و while x < 3:'},
+{t:"اعمل for من 0 لحد 9 و وقف عند 3 بـ break.",e:'for i in range(10):\n    if i == 3:\n        break\n    print(i)',h:'اكتب if i == 3: و break'},
+{t:"اعمل دالة hello بتطبع اهلا و نادي عليها.",e:'def hello():\n    print("اهلا")\nhello()',h:'اكتب def hello(): و تحتها print'},
+{t:"اعمل دالة add بتجمع رقمين و اطبع add(2,3) . المفروض 5.",e:'def add(a,b):\n    return a+b\nprint(add(2,3))',h:'اكتب def add(a,b): و return a+b'},
+{t:"استورد math و اطبع الجذر التربيعي لـ 16 . المفروض 4.",e:'import math\nprint(math.sqrt(16))',h:'اكتب import math'},
+{t:"اكتب تعليق # و بعدها print شغال.",e:'# ده تعليق\nprint("شغال")',h:'اكتب # و بعدها اي كلام'},
+{t:"جرب تقسم 10 على 0 جوه try و لو غلط اطبع غلط.",e:'try:\n    print(10/0)\nexcept:\n    print("غلط")',h:'اكتب try: و except:'},
+{t:"اطبع هنتعلم ملفات.",e:'print("هنتعلم ملفات")',h:'اكتب print("هنتعلم ملفات")'},
+{t:"اعمل كلاس Hero فيه دالة hi بتطبع انا بطل.",e:'class Hero:\n    def hi(self):\n        print("انا بطل")\nHero().hi()',h:'اكتب class Hero:'},
+{t:"اعمل كلاس Super بيورث من Hero و اطبع وراثة.",e:'class Hero:\n    pass\nclass Super(Hero):\n    pass\nprint("وراثة")',h:'اكتب class Super(Hero):'},
+{t:"استورد random و اطبع رقم عشوائي من 1 لحد 5.",e:'import random\nn = random.randint(1,5)\nprint(n)',h:'اكتب import random'},
+{t:"اطلب رقم من المستخدم و اطبعه مضروب في 2.",e:'a = int(input("رقم: "))\nprint(a*2)',h:'اكتب a = int(input("رقم: "))'},
+{t:"اطبع حجر ورقة مقص.",e:'print("حجر ورقة مقص")',h:'اكتب print("حجر ورقة مقص")'},
+{t:"اطبع درجاتك 100.",e:'print("درجاتك 100")',h:'اكتب print("درجاتك 100")'},
+{t:"استورد datetime و اطبع الوقت دلوقتي.",e:'import datetime\nprint(datetime.datetime.now())',h:'اكتب import datetime'},
+{t:"اعمل متغير password = 1234 و اطبعه.",e:'password = "1234"\nprint(password)',h:'اكتب password = "1234"'},
+{t:"اعمل ليست tasks فيها ذاكر و العب و اطبعها.",e:'tasks = ["ذاكر","العب"]\nprint(tasks)',h:'اكتب tasks = ["ذاكر","العب"]'},
+{t:"اطبع 1 دولار = 48 جنيه.",e:'print("1 دولار = 48 جنيه")',h:'اكتب print("1 دولار...")'},
+{t:"اطبع X O.",e:'print("X O")',h:'اكتب print("X O")'},
+{t:"اطبع Flask.",e:'print("Flask")',h:'اكتب print("Flask")'},
+{t:"اطبع مشروعي.",e:'print("مشروعي")',h:'اكتب print("مشروعي")'},
+{t:"انت وحش! اطبع امتحان الوحوش.",e:'print("امتحان الوحوش")',h:'اكتب print("امتحان الوحوش")'}
+];
+let jsTasks=[
+{t:"JS هي لغة المواقع. جرب alert يطلع رسالة.",e:'alert("يعني ايه JS؟")',h:'اكتب alert("...")'},
+{t:"اعمل alert يقول اهلا يا محمد.",e:'alert("اهلا يا محمد")',h:'اكتب alert("اهلا يا محمد")'},
+{t:"اطبع اهلا في الكونسول بـ console.log.",e:'console.log("اهلا")',h:'اكتب console.log("اهلا")'},
+{t:"اعمل متغير name = محمد و اطبعه.",e:'let name = "محمد"\nconsole.log(name)',h:'اكتب let name = "محمد"'},
+{t:"اعمل ثابت age = 13 و اطبعه.",e:'const age = 13\nconsole.log(age)',h:'اكتب const age = 13'},
+{t:"اعمل متغير x = محمد و اطبع نوعه.",e:'let x = "محمد"\nconsole.log(typeof x)',h:'اكتب typeof x'},
+{t:"اعمل a = 5 + 5 و اطبعه. المفروض 10.",e:'let a = 5 + 5\nconsole.log(a)',h:'اكتب let a = 5 + 5'},
+{t:"اطبع هل 5 === 5 ؟ المفروض true.",e:'console.log(5 === 5)',h:'اكتب console.log(5 === 5)'},
+{t:"اعمل x = 10 لو اكبر من 5 اعمل alert كبير.",e:'let x = 10\nif(x > 5){ alert("كبير") }',h:'اكتب if(x > 5)'},
+{t:"اعمل x = 3 لو اكبر من 5 كبير و الا صغير.",e:'let x = 3\nif(x > 5){ alert("كبير") } else { alert("صغير") }',h:'اكتب if و else'},
+{t:"اعمل x = 2 و جرب switch.",e:'let x = 2\nswitch(x){ case 1: alert("واحد"); break; default: alert("تاني") }',h:'اكتب switch(x)'},
+{t:"اعمل مصفوفة فيها اسمك و اطبعها.",e:'let f = ["محمد"]\nconsole.log(f)',h:'اكتب let f = ["محمد"]'},
+{t:"اعمل مصفوفة فاضية و ضيف اسمك بـ push.",e:'let f = []\nf.push("محمد")\nconsole.log(f)',h:'اكتب f.push("محمد")'},
+{t:"اعمل كائن فيه اسمك و اطبعه.",e:'let me = {name:"محمد"}\nconsole.log(me)',h:'اكتب let me = {name:"محمد"}'},
+{t:"اعمل for يطبع من 0 لحد 4.",e:'for(let i=0;i<5;i++){ console.log(i) }',h:'اكتب for(let i=0;i<5;i++)'},
+{t:"اعمل while يطبع 0 و 1 و 2.",e:'let i=0\nwhile(i<3){ console.log(i); i++ }',h:'اكتب while(i<3)'},
+{t:"اعمل دالة hi بتطلع alert اهلا و نادي عليها.",e:'function hi(){ alert("اهلا") }\nhi()',h:'اكتب function hi()'},
+{t:"اعمل دالة سهمية hi بتطلع alert اهلا.",e:'let hi = () => alert("اهلا")\nhi()',h:'اكتب let hi = () =>'},
+{t:"غير لون خلفية الموقع لاسود.",e:'document.body.style.background = "black"',h:'اكتب document.body.style.background'},
+{t:"هات عنصر بالـ id بتاعه x.",e:'document.getElementById("x")',h:'اكتب getElementById("x")'},
+{t:"خلي محتوى الصفحة اهلا.",e:'document.body.innerHTML = "اهلا"',h:'اكتب innerHTML = "اهلا"'},
+{t:"خلي لون الخط ذهبي.",e:'document.body.style.color = "gold"',h:'اكتب style.color = "gold"'},
+{t:"اعمل دالة go بتطلع alert دوست.",e:'function go(){ alert("دوست") }',h:'اكتب function go()'},
+{t:"لما حد يدوس على الصفحة اطلع alert دوست.",e:'document.addEventListener("click",()=>alert("دوست"))',h:'اكتب addEventListener'},
+{t:"اطلب اسم المستخدم بـ prompt و اطبعه.",e:'let n = prompt("اسمك؟")\nconsole.log(n)',h:'اكتب prompt("اسمك؟")'},
+{t:"اطبع رقم عشوائي بـ Math.random.",e:'let r = Math.random()\nconsole.log(r)',h:'اكتب Math.random()'},
+{t:"اطبع التاريخ دلوقتي.",e:'let d = new Date()\nconsole.log(d)',h:'اكتب new Date()'},
+{t:"احفظ اسم محمد في localStorage.",e:'localStorage.setItem("name","محمد")',h:'اكتب localStorage.setItem'},
+{t:"حول كائن لـ JSON.",e:'let j = JSON.stringify({name:"محمد"})',h:'اكتب JSON.stringify'},
+{t:"بعد ثانية واحدة اطلع alert خلص.",e:'setTimeout(()=>alert("خلص"),1000)',h:'اكتب setTimeout'},
+{t:"اطبع لعبة سرعة.",e:'console.log("لعبة سرعة")',h:'اكتب console.log("لعبة سرعة")'},
+{t:"اطبع 2+2.",e:'console.log(2+2)',h:'اكتب console.log(2+2)'},
+{t:"غير لون خلفية الموقع لاحمر.",e:'document.body.style.background = "red"',h:'اكتب background = "red"'},
+{t:"اعمل عداد c = 0 و زوده 1 و اطبعه.",e:'let c = 0\nc++\nconsole.log(c)',h:'اكتب c++'},
+{t:"اطبع ذاكرة.",e:'console.log("ذاكرة")',h:'اكتب console.log("ذاكرة")'},
+{t:"اطبع مهام.",e:'console.log("مهام")',h:'اكتب console.log("مهام")'},
+{t:"اطبع ساعة.",e:'console.log("ساعة")',h:'اكتب console.log("ساعة")'},
+{t:"اطبع X O.",e:'console.log("X O")',h:'اكتب console.log("X O")'},
+{t:"اطبع متجر.",e:'console.log("متجر")',h:'اكتب console.log("متجر")'},
+{t:"اطبع طقس.",e:'console.log("طقس")',h:'اكتب console.log("طقس")'},
+{t:"اطبع مشروع.",e:'console.log("مشروع")',h:'اكتب console.log("مشروع")'},
+{t:"اطبع امتحان.",e:'console.log("امتحان")',h:'اكتب console.log("امتحان")'}
+];
+let cTasks=[
+{t:"C هي لغة قوية. جرب تطبع يعني ايه C؟",e:'printf("يعني ايه C؟");',h:'اكتب printf("...");'},
+{t:"اطبع تثبيت.",e:'printf("تثبيت");',h:'اكتب printf("تثبيت");'},
+{t:"اطبع Hello.",e:'printf("Hello");',h:'اكتب printf("Hello");'},
+{t:"اكتب دالة main بتطبع Hi.",e:'int main(){ printf("Hi"); return 0; }',h:'اكتب int main(){ }'},
+{t:"اكتب #include و main بتطبع Hi.",e:'#include <stdio.h>\nint main(){ printf("Hi"); return 0; }',h:'اكتب #include <stdio.h>'},
+{t:"اعمل int x = 5 و اطبعه بـ %d.",e:'int x = 5;\nprintf("%d",x);',h:'اكتب int x = 5; و printf("%d",x);'},
+{t:"اعمل float pi = 3.14 و اطبعه.",e:'float pi = 3.14;\nprintf("%f",pi);',h:'اكتب float pi = 3.14;'},
+{t:"اعمل char c = A و اطبعه.",e:"char c = 'A';\nprintf(\"%c\",c);",h:"اكتب char c = 'A';"},
+{t:"اطلب رقم من المستخدم بـ scanf.",e:'int x;\nscanf("%d",&x);',h:'اكتب scanf("%d",&x);'},
+{t:"اعمل x = 5 + 5 و اطبعه. المفروض 10.",e:'int x = 5 + 5;\nprintf("%d",x);',h:'اكتب int x = 5 + 5;'},
+{t:"اطبع هل 5 اكبر من 3؟",e:'int x = 5 > 3;\nprintf("%d",x);',h:'اكتب int x = 5 > 3;'},
+{t:"اطبع 1 && 0 . المفروض 0.",e:'int x = 1 && 0;\nprintf("%d",x);',h:'اكتب int x = 1 && 0;'},
+{t:"اعمل x = 10 لو اكبر من 5 اطبع كبير.",e:'int x = 10;\nif(x > 5){ printf("كبير"); }',h:'اكتب if(x > 5)'},
+{t:"اعمل x = 3 لو اكبر من 5 كبير و الا صغير.",e:'int x = 3;\nif(x > 5){ printf("كبير"); } else { printf("صغير"); }',h:'اكتب if و else'},
+{t:"اعمل x = 2 و جرب switch.",e:'int x = 2;\nswitch(x){ case 1: printf("واحد"); break; default: printf("تاني"); }',h:'اكتب switch(x)'},
+{t:"اعمل مصفوفة فيها 1 و 2 و 3 و اطبع اول واحد.",e:'int a[3] = {1,2,3};\nprintf("%d",a[0]);',h:'اكتب int a[3] = {1,2,3};'},
+{t:"اعمل for يطبع من 0 لحد 4.",e:'for(int i=0;i<5;i++){ printf("%d",i); }',h:'اكتب for(int i=0;i<5;i++)'},
+{t:"اعمل while يطبع 0 و 1 و 2.",e:'int i=0;\nwhile(i<3){ printf("%d",i); i++; }',h:'اكتب while(i<3)'},
+{t:"اعمل do while يطبع 0 و 1 و 2.",e:'int i=0;\ndo{ printf("%d",i); i++; }while(i<3);',h:'اكتب do{ }while'},
+{t:"اعمل for و وقف عند 3 بـ break.",e:'for(int i=0;i<10;i++){ if(i==3) break; printf("%d",i); }',h:'اكتب if(i==3) break;'},
+{t:"اعمل دالة hi بتطبع اهلا و نادي عليها في main.",e:'void hi(){ printf("اهلا"); }\nint main(){ hi(); return 0; }',h:'اكتب void hi()'},
+{t:"اعمل دالة add بتجمع رقمين.",e:'int add(int a,int b){ return a+b; }',h:'اكتب int add(int a,int b)'},
+{t:"اعمل دالة void hi بتطبع اهلا.",e:'void hi(){ printf("اهلا"); }',h:'اكتب void hi()'},
+{t:"اعمل مؤشر p و اطبع مؤشر.",e:'int *p;\nprintf("مؤشر");',h:'اكتب int *p;'},
+{t:"اعمل struct Hero فيه name.",e:'struct Hero{ char name[20]; };',h:'اكتب struct Hero'},
+{t:"اطبع ملفات.",e:'printf("ملفات");',h:'اكتب printf("ملفات");'},
+{t:"اكتب تعليق // و بعدها printf شغال.",e:'// تعليق\nprintf("شغال");',h:'اكتب // تعليق'},
+{t:"اعمل x = 0 و زوده بـ ++ و اطبعه.",e:'int x=0;\nx++;\nprintf("%d",x);',h:'اكتب x++;'},
+{t:"اعمل x = 5 و زوده 5 بـ += و اطبعه.",e:'int x=5;\nx+=5;\nprintf("%d",x);',h:'اكتب x+=5;'},
+{t:"اعمل a=5 و b=3 و اطبع مجموعهم.",e:'int a=5,b=3;\nprintf("%d",a+b);',h:'اكتب printf("%d",a+b);'},
+{t:"اطبع تخمين.",e:'printf("تخمين");',h:'اكتب printf("تخمين");'},
+{t:"اعمل for يطبع جدول ضرب 2.",e:'for(int i=1;i<=10;i++){ printf("%d",i*2); }',h:'اكتب for و i*2'},
+{t:"اطبع درجات.",e:'printf("درجات");',h:'اكتب printf("درجات");'},
+{t:"اعمل x=10 و y=20 و اطبع الاكبر.",e:'int x=10,y=20;\nif(x>y) printf("x"); else printf("y");',h:'اكتب if(x>y)'},
+{t:"اعمل x=4 لو زوجي اطبع زوجي.",e:'int x=4;\nif(x%2==0) printf("زوجي");',h:'اكتب if(x%2==0)'},
+{t:"اطبع طلاب.",e:'printf("طلاب");',h:'اكتب printf("طلاب");'},
+{t:"اطبع ساعة.",e:'printf("ساعة");',h:'اكتب printf("ساعة");'},
+{t:"اطبع حرارة.",e:'printf("حرارة");',h:'اكتب printf("حرارة");'},
+{t:"اطبع X O.",e:'printf("X O");',h:'اكتب printf("X O");'},
+{t:"اطبع بنك.",e:'printf("بنك");',h:'اكتب printf("بنك");'},
+{t:"اطبع مشروع.",e:'printf("مشروع");',h:'اكتب printf("مشروع");'},
+{t:"اطبع امتحان.",e:'printf("امتحان");',h:'اكتب printf("امتحان");'}
+];
+let saved=localStorage.getItem('nm_user');
+if(saved){try{showProfile(JSON.parse(saved).name)}catch(e){}}
+function signup(){
+ let n=document.getElementById('name').value.trim(), p=document.getElementById('pass').value.trim();
+ if(!n||!p){document.getElementById('msg').innerText='اكتب اسمك وكلمة السر'; return;}
+ if(p.length<4){document.getElementById('msg').innerText='كلمة السر 4 على الأقل'; return;}
+ localStorage.setItem('nm_account_'+n,p); localStorage.setItem('nm_user',JSON.stringify({name:n}));
+ alert('مبرووك يا '+n+'! 🎉'); showProfile(n);
+}
+function login(){
+ let n=document.getElementById('name').value.trim(), p=document.getElementById('pass').value.trim();
+ let real=localStorage.getItem('nm_account_'+n);
+ if(real && real===p){localStorage.setItem('nm_user',JSON.stringify({name:n})); showProfile(n);}
+ else if(!real){document.getElementById('msg').innerText='مفيش حساب، دوس اعمل حساب جديد';}
+ else{document.getElementById('msg').innerText='كلمة السر غلط!';}
+}
+function showProfile(name){
+ currentUser=name;
+ document.getElementById('loginBox').classList.add('hide');
+ document.getElementById('profileBox').classList.remove('hide');
+ document.getElementById('welcome').innerText='اهلا يا '+name+'!';
+ document.getElementById('avatar').innerText=name[0].toUpperCase();
+ updateStats();
+}
+function updateStats(){
+ stars=parseInt(localStorage.getItem('nm_stars_'+currentUser)||0);
+ doneCount=parseInt(localStorage.getItem('nm_done_'+currentUser)||0);
+ document.getElementById('pStars').innerText=stars;
+ document.getElementById('pDone').innerText=doneCount;
+ document.getElementById('pLevel').innerText=stars<10?'مبتدئ':stars<30?'بطل':stars<80?'وحش':'أسطورة 👑';
+ document.getElementById('stars').innerText=stars;
+ document.getElementById('doneCount').innerText=doneCount;
+ document.getElementById('bar').style.width=(doneCount/126*100)+'%';
+ document.getElementById('userNameTop').innerText=currentUser;
+}
+function enterApp(){
+  document.getElementById('loginPage').classList.add('hide');
+  document.getElementById('appPage').classList.remove('hide');
+  updateStats();
+  let firstTab=document.querySelectorAll('.tab')[0];
+  showLang('python', firstTab);
+  window.scrollTo(0,0);
+}
+function backProfile(){
+ document.getElementById('appPage').classList.add('hide');
+ document.getElementById('loginPage').classList.remove('hide');
+ updateStats();
+}
+function logout(){localStorage.removeItem('nm_user'); location.reload();}
+function showLang(lang,btn){
+ current=lang;
+ document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ let box=document.getElementById('chapters'); box.innerHTML='';
+ let tasks = lang=='python'?pyTasks:lang=='js'?jsTasks:cTasks;
+ chaptersData[lang].forEach((title,i)=>{
+  let num=i+1;
+  let task=tasks[num-1]||{t:'اكتب الكود بتاع الفصل ده.',e:'',h:'دوس وريني الكود'};
+  let isDone=localStorage.getItem('nm_ch_'+currentUser+'_'+lang+'-'+num);
+  let locked=num>1 && !localStorage.getItem('nm_ch_'+currentUser+'_'+lang+'-'+(num-1));
+  if(num==1) locked=false;
+  let fileName = lang=='python' ? 'main.py' : lang=='js' ? 'main.js' : 'main.c';
+  box.innerHTML+=`<div class="chapter ${isDone?'done':''}">
+  <div onclick="openCh(${num},${locked})">
+  <h3>${isDone?'✅':locked?'🔒':'📖'} فصل ${title}</h3>
+  <p>${locked?'خلص اللي قبله عشان يفتح':'اضغط و شوف المطلوب منك و اكتب الكود'}</p>
+  </div>
+  <div class="lesson" id="lesson-${num}" onclick="event.stopPropagation()">
+  <div class="task"><b>🎯 المطلوب منك:</b><br>${task.t}<br><b>💡 تلميح:</b> ${task.h}</div>
+  <div class="example">مثال شكله عامل ازاي (مش تنقله، افهمه واكتب زيه):<br>${task.e.replace(/\n/g,'<br>')}</div>
+  <p style="color:#FFD700;font-size:13px">✍️ دلوقتي اكتب انت بنفسك هنا 👇</p>
+  <div class="vscode" onclick="event.stopPropagation()"><div class="vs-top"><span class="dot" style="background:#ff5f56"></span><span class="dot" style="background:#ffbd2e"></span><span class="dot" style="background:#27c93f"></span><span style="color:#ccc;font-size:12px">${fileName}</span></div>
+  <div class="editor-wrap" onclick="event.stopPropagation()"><div class="lines" id="lines-${num}">1</div><div class="code-area"><pre id="highlight-${num}"></pre><textarea id="editor-${num}" spellcheck="false" placeholder="اكتب هنا اللي طلبته منك فوق ✍️" onclick="event.stopPropagation()" onfocus="event.stopPropagation()"></textarea><div id="suggestBox-${num}" style="position:absolute;bottom:5px;left:40px;background:#252526;border:1px solid #FFD700;border-radius:10px;display:none;min-width:160px;z-index:10" onclick="event.stopPropagation()"></div></div></div>
+  <div style="padding:8px;background:#252526"><button class="btnS" onclick="event.stopPropagation();runCode(${num})">▶ Run - جرب كودك</button> <button class="btnS" onclick="event.stopPropagation();showHint(${num})">💡 وريني الكود الصح</button></div>
+  <div class="output" id="out-${num}" onclick="event.stopPropagation()">Output هنا...</div></div>
+  <br><button class="btnS" onclick="event.stopPropagation();finish(${num},this)">✅ فهمت وخد نجمة ⭐</button>
+  </div></div>`;
+  setTimeout(()=>{initEditor(num)},10);
+ });
+}
+function openCh(num,locked){if(locked){alert('🔒 خلص اللي قبله الأول!');return;} let el=document.getElementById('lesson-'+num); el.style.display=el.style.display=='block'?'none':'block';}
+function escapeHtml(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function initEditor(num){
+ let ed=document.getElementById('editor-'+num); if(!ed) return;
+ let hl=document.getElementById('highlight-'+num); let lines=document.getElementById('lines-'+num); let sugBox=document.getElementById('suggestBox-'+num);
+ function highlight(){
+   let code=ed.value; let n=code.split('\n').length; let ls=''; for(let i=1;i<=n;i++) ls+=i+'<br>'; lines.innerHTML=ls;
+   let html=escapeHtml(code);
+   html=html.replace(/(".*?"|'.*?')/g,'<span class="str">$1</span>');
+   html=html.replace(/(#.*|\/\/.*)/g,'<span class="com">$1</span>');
+   html=html.replace(/\b(\d+)\b/g,'<span class="num">$1</span>');
+   keywords[current].forEach(k=>{html=html.replace(new RegExp('\\b'+k+'\\b','g'),'<span class="kw">'+k+'</span>')});
+   hl.innerHTML=html+'\n';
+ }
+ ed.addEventListener('input',(e)=>{e.stopPropagation(); highlight();
+   let last=ed.value.split(/[\s\n\(\)\{\};"']+/).pop();
+   if(last.length<1){sugBox.style.display='none';return;}
+   let list=suggestions[current].filter(s=>s.toLowerCase().startsWith(last.toLowerCase()));
+   if(!list.length){sugBox.style.display='none';return;}
+   sugBox.innerHTML=''; list.forEach(s=>{let d=document.createElement('div'); d.style.cssText='padding:9px;color:#fff;cursor:pointer;font-family:Consolas'; d.innerText=s; d.onclick=(ev)=>{ev.stopPropagation(); ed.value=ed.value.slice(0,ed.value.length-last.length)+s; sugBox.style.display='none'; highlight();}; sugBox.appendChild(d);});
+   sugBox.style.display='block';
+ });
+ ed.addEventListener('click',(e)=>{e.stopPropagation();});
+ ed.addEventListener('keydown',(e)=>{
+   e.stopPropagation();
+   if(e.key==='Tab'){let last=ed.value.split(/[\s\n\(\)\{\};"']+/).pop(); let sug=suggestions[current].find(s=>s.toLowerCase().startsWith(last.toLowerCase())); if(sug){e.preventDefault(); ed.value=ed.value.slice(0,ed.value.length-last.length)+sug; sugBox.style.display='none'; highlight();}}
+ });
+ highlight();
+}
+function showHint(num){
+  let ed=document.getElementById('editor-'+num);
+  let tasks = current=='python'?pyTasks:current=='js'?jsTasks:cTasks;
+  let langCode = tasks[num-1]?.e || '';
+  if(confirm('عايز تشوف الكود الصح؟ دوس OK وهحطهولك، أو دوس Cancel وكمل كتابة انت')){
+    ed.value=langCode;
+    ed.dispatchEvent(new Event('input'));
+    ed.focus();
+  }
+}
+function runCode(num){
+ let c=document.getElementById('editor-'+num).value; let out=document.getElementById('out-'+num);
+ if(!c.trim()){out.innerText='⚠️ المحرر فاضي! اقرا المطلوب فوق واكتب الكود ✍️'; return;}
+ if(current=='js'){try{let logs=[]; let o=console.log; console.log=(...a)=>logs.push(a.join(' ')); eval(c); console.log=o; out.innerText='✅ اشتغل!\n'+logs.join('\n')}catch(e){out.innerText='❌ '+e.message}}
+ else{let m=c.match(/print\(["'](.*)["']\)/)||c.match(/printf\(["'](.*)["']/); out.innerText=m?'✅ Output:\n'+m[1]:'✅ اتنفذ! كودك اتكتب صح!'}
+}
+function finish(num,btn){
+ let key='nm_ch_'+currentUser+'_'+current+'-'+num;
+ if(localStorage.getItem(key)){alert('انت خلصت الفصل ده قبل كده! ⭐'); return;}
+ localStorage.setItem(key,'done');
+ stars++; doneCount++;
+ localStorage.setItem('nm_stars_'+currentUser,stars); localStorage.setItem('nm_done_'+currentUser,doneCount);
+ updateStats(); alert('مبرووك! خلصت فصل '+num+' ⭐');
+ let activeTab=document.querySelector('.tab.active');
+ showLang(current, activeTab);
+}
+</script>
+</body>
+</html>
